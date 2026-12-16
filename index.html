@@ -110,6 +110,13 @@ data-cf-beacon='{"token":"1b13b6c288f148fb88cddf39d5b43944"}'></script>
       justify-content: center;
       gap: 8px;
       margin-top: 12px;
+      .btn.quit {
+  background: #e05252;
+  color: white;
+  font-weight: bold;
+  margin-top: 20px;
+  padding: 14px 24px;
+  width: 100%;
     }
   </style>
 </head>
@@ -358,15 +365,36 @@ function bandFrom(score) {
       band.className = `pill ${cls}`;
       document.getElementById('chosenCount').textContent = `${filled}/${NIHSS.length} éléments renseignés`;
     }
+function showFinal() {
+  let score = 0;
+  NIHSS.forEach(q => {
+    if (q.selected !== undefined) score += q.selected;
+  });
 
-    function showFinal() {
-      let score = 0;
-      NIHSS.forEach(q => { if (q.selected !== undefined) score += q.selected; });
-      const { txt, cls } = bandFrom(score);
-      finalResult.style.display = 'block';
-      finalResult.innerHTML = `Score total: ${score}<br>Gravité: <span class="${cls}">${txt}</span>`;
+  const { txt, cls } = bandFrom(score);
+  finalResult.style.display = 'block';
+  finalResult.innerHTML =
+    `Score total: ${score}<br>Gravité: <span class="${cls}">${txt}</span>`;
+
+  const quitBtn = document.createElement('button');
+  quitBtn.className = 'btn quit';
+  quitBtn.textContent = '⏻ Quitter l’application';
+
+  quitBtn.onclick = () => {
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isIOS) {
+      alert("Pour quitter NIHSS, faites glisser l’écran vers le haut depuis le bas, puis balayez l’application vers le haut.");
+    } else {
+      window.close();
+      setTimeout(() => {
+        alert("Pour quitter NIHSS, utilisez le bouton Retour ou fermez l’application depuis les applications récentes.");
+      }, 300);
     }
+  };
 
+  finalResult.appendChild(quitBtn);
+}
     window.onload = () => {
       NIHSS.forEach(q => delete q.selected);
       currentIndex = 0;
