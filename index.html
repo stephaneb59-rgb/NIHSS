@@ -395,14 +395,13 @@ quitBtn.style.color = 'white';
       }, 300);
     }
   };
-const quitContainer = document.createElement('div');
-quitContainer.style.width = '100%';
-quitContainer.style.flexBasis = '100%';
-quitContainer.style.textAlign = 'center';
-quitContainer.style.marginTop = '18px';
+quitBtn.style.display = 'block';
+quitBtn.style.backgroundColor = '#777';
+quitBtn.style.color = 'white';
+quitBtn.style.margin = '20px auto 10px';
+quitBtn.style.width = 'fit-content';
 
-quitContainer.appendChild(quitBtn);
-finalResult.appendChild(quitContainer);
+finalResult.appendChild(quitBtn);
 }
     window.onload = () => {
       NIHSS.forEach(q => delete q.selected);
