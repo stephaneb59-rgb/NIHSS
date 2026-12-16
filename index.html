@@ -395,8 +395,14 @@ quitBtn.style.color = 'white';
       }, 300);
     }
   };
+const quitContainer = document.createElement('div');
+quitContainer.style.width = '100%';
+quitContainer.style.flexBasis = '100%';
+quitContainer.style.textAlign = 'center';
+quitContainer.style.marginTop = '18px';
 
-  finalResult.appendChild(quitBtn);
+quitContainer.appendChild(quitBtn);
+finalResult.appendChild(quitContainer);
 }
     window.onload = () => {
       NIHSS.forEach(q => delete q.selected);
