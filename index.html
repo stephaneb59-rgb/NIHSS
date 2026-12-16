@@ -111,11 +111,12 @@ data-cf-beacon='{"token":"1b13b6c288f148fb88cddf39d5b43944"}'></script>
       margin-top: 12px;
       .btn.quit {
   background: #5b8cff;
+  background: #777;
   color: white;
-  font-weight: bold;
+  border: none;
   margin: 12px auto 0;
-  padding: 14px 24px;
-  width: 100%;
+  width: fit-content;
+  min-width: 220px;
   display: block;
     }
   </style>
@@ -377,7 +378,9 @@ function showFinal() {
     `Score total: ${score}<br>Gravité: <span class="${cls}">${txt}</span>`;
 
   const quitBtn = document.createElement('button');
-  quitBtn.className = 'btn quit';
+  quitBtn.className = 'btn';
+quitBtn.style.backgroundColor = '#777';
+quitBtn.style.color = 'white';
   quitBtn.textContent = '⏻ Quitter l’application';
 
   quitBtn.onclick = () => {
